@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI & Data Newspaper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f9f8f6;
+            --text-main: #1a1a1a;
+            --text-muted: #555555;
+            --accent: #b91c1c;
+            --border-color: #d1d1d1;
+            --sidebar-bg: #f0f0f0;
+        }
+        body.dark-mode {
+            --bg: #121212;
+            --text-main: #f1f1f1;
+            --text-muted: #a0a0a0;
+            --accent: #ff4747;
+            --border-color: #333333;
+            --sidebar-bg: #1e1e1e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg); color: var(--text-main); font-family: 'Source Sans Pro', sans-serif; line-height: 1.6; padding: 0 1rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        header { text-align: center; padding: 3rem 0 1rem 0; margin-bottom: 2rem; border-bottom: 4px solid var(--text-main); }
+        .masthead-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; text-transform: uppercase; letter-spacing: -2px; line-height: 1; margin-bottom: 1rem; color: var(--text-main); }
+        .masthead-info { display: flex; justify-content: space-between; border-top: 1px solid var(--text-main); border-bottom: 1px solid var(--text-main); padding: 0.5rem 0; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        
+        a { text-decoration: none; color: inherit; display: block; }
+        
+        /* TOP STORY */
+        .top-story { display: grid; grid-template-columns: 2fr 1.5fr; gap: 2rem; padding-bottom: 2rem; border-bottom: 2px solid var(--text-main); margin-bottom: 3rem; }
+        .top-story-content { display: flex; flex-direction: column; justify-content: center; }
+        .top-story-image { min-height: 350px; background-size: cover; background-position: center; border-radius: 4px; border: 1px solid var(--border-color); }
+        
+        .article-category { font-weight: 700; color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .top-story-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem; }
+        .top-story-summary { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        /* CATEGORY SECTIONS */
+        .category-section { margin-bottom: 4rem; }
+        .category-header { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 2rem; }
+        
+        .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .article { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+        .article-image { height: 200px; background-size: cover; background-position: center; margin-bottom: 1rem; border-radius: 4px; border: 1px solid var(--border-color); }
+        .article-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; }
+        .article-summary { font-size: 0.95rem; color: var(--text-muted); }
+        
+        .article:hover .article-title, .top-story:hover .top-story-title { color: var(--accent); text-decoration: underline; }
+        
+        /* ARCHIVE & ABOUT */
+        .sidebar-section { background: var(--sidebar-bg); padding: 2rem; border-radius: 4px; margin-bottom: 4rem; }
+        .sidebar-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        .archive-list { list-style: none; }
+        .archive-list li { margin-bottom: 0.5rem; }
+        .archive-list a { color: var(--text-main); text-decoration: underline; }
+        .archive-list a:hover { color: var(--accent); }
+        
+        .subscribe-section { margin: 4rem 0; padding: 4rem 2rem; background: #111; color: #fff; text-align: center; border-radius: 8px; }
+        .subscribe-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem; }
+        .subscribe-form { display: flex; justify-content: center; max-width: 500px; margin: 0 auto; }
+        .subscribe-input { padding: 1rem; flex-grow: 1; border: none; border-radius: 4px 0 0 4px; outline: none; font-size: 1rem; }
+        .subscribe-btn { padding: 1rem 2rem; background: var(--accent); color: white; border: none; border-radius: 0 4px 4px 0; font-weight: 600; cursor: pointer; font-size: 1rem; }
+        
+        @media (max-width: 900px) {
+            .top-story { grid-template-columns: 1fr; }
+            .top-story-image { min-height: 250px; order: -1; }
+            .masthead-info { flex-direction: column; gap: 0.5rem; text-align: center; }
+            .subscribe-form { flex-direction: column; }
+            .subscribe-input { border-radius: 4px; margin-bottom: 1rem; }
+            .subscribe-btn { border-radius: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="text-align: right; margin-bottom: 1rem;">
+                <button id="theme-toggle" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main);">🌙</button>
+            </div>
+            <img src="logo.png" alt="The AI & Data Newspaper Logo" style="width: 200px; margin-bottom: 1.5rem; border-radius: 8px;">
+            <div class="masthead-title">The AI News</div>
+            <div class="masthead-info">
+                <span>ΤΕΥΧΟΣ: 25 December 2026</span>
+                <span>DATA SCIENCE & ARTIFICIAL INTELLIGENCE</span>
+                <span>ΔΩΡΕΑΝ ΕΚΔΟΣΗ</span>
+            </div>
+        </header>
+        
+        <main>
+
+            <a href="https://towardsdatascience.com/4-design-choices-behind-our-claude-code-agent-that-edits-youtube-shorts/" target="_blank" class="top-story">
+                <div class="top-story-content">
+                    <div class="article-category">Towards Data Science &bull; 25 Dec 2026 &bull; ⏱️ 1 min read</div>
+                    <h2 class="top-story-title">4 Design Choices Behind Our Claude Code Agent That Edits YouTube Shorts</h2>
+                    <p class="top-story-summary">Skills as commands, plain files as memory, a graph for cross-file questions, and a shot review page, drawn from 634 lessons and shared on GitHub.
+The ...</p>
+                </div>
+                <div class="top-story-image" style="background: linear-gradient(135deg, #cbd5e1, #94a3b8);"></div>
+            </a>
+        
+                <section class="category-section">
+                    <h2 class="category-header">Industry News</h2>
+                    <div class="articles-grid">
+                
+                        <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tips-2026-social-share-helpful-tips-2784x1566.width-1300.jpg');"></div>
+                            <div class="article-category">AI &bull; ⏱️ 27 min read</div>
+                            <h3 class="article-title">70 of our most helpful tips and prompts of 2026</h3>
+                            <p class="article-summary">Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.</p>
+                        </a>
+                    
+                        <a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://storage.googleapis.com/gweb-uniblog-publish-prod/images/EOY_Wrap_up_hero_dKpkCQW.width-1300.png');"></div>
+                            <div class="article-category">AI &bull; ⏱️ 19 min read</div>
+                            <h3 class="article-title">Google’s 2026 year in review: Research breakthroughs for the agentic era</h3>
+                            <p class="article-summary">Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.</p>
+                        </a>
+                    
+                        <a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://storage.googleapis.com/gweb-uniblog-publish-prod/images/FINAL__2_-__A__BLOG-IMG__EmbeddingGemma-Biome.width-1300.png');"></div>
+                            <div class="article-category">AI &bull; ⏱️ 8 min read</div>
+                            <h3 class="article-title">Introducing EmbeddingGemma for Biomedicine</h3>
+                            <p class="article-summary">EmbeddingGemma for Biomedicine</p>
+                        </a>
+                    
+                        <a href="https://blog.google/products-and-platforms/products/search/google-finance-ios-app/" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Finance_iOSApp_SocialShare_2784x1566_1.max-1440x810.png');"></div>
+                            <div class="article-category">AI &bull; ⏱️ 3 min read</div>
+                            <h3 class="article-title">Try the new Google Finance app on iOS for real-time market data and instant insights.</h3>
+                            <p class="article-summary">The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.</p>
+                        </a>
+                    
+                    </div>
+                </section>
+                
+                <section class="category-section">
+                    <h2 class="category-header">Research & Papers</h2>
+                    <div class="articles-grid">
+                
+                        <a href="https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/mit-sloan-cop31.jpg');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 9 min read</div>
+                            <h3 class="article-title">MIT at COP31: Progress beyond the negotiating table</h3>
+                            <p class="article-summary">From climate finance and carbon markets to clean energy innovation, the MIT community brought perspectives to global climate discussions that led to r...</p>
+                        </a>
+                    
+                        <a href="https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/mit-eecs-Sam-Madden.jpg');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 8 min read</div>
+                            <h3 class="article-title">Samuel Madden named head of the Department of Electrical Engineering and Computer Science</h3>
+                            <p class="article-summary">A leading database-systems researcher, Madden brings a record of scholarly achievement, teaching, and Institute-wide leadership to the role.</p>
+                        </a>
+                    
+                        <a href="https://news.mit.edu/2026/mit-community-members-elected-national-academy-inventors-1222" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/hu-katabi-nai-2026.png');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 7 min read</div>
+                            <h3 class="article-title">MIT community members elected to the National Academy of Inventors for 2026</h3>
+                            <p class="article-summary">Professors Juejun Hu and Dina Katabi, plus 13 additional MIT alumni, are honored for highly impactful inventions.</p>
+                        </a>
+                    
+                        <a href="https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/MIT-Hydrogen-Scheduling-01-press.jpg');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 11 min read</div>
+                            <h3 class="article-title">MIT engineers use AI to reduce wear and tear in green hydrogen production</h3>
+                            <p class="article-summary">A new system navigates fluctuating conditions to determine how hydrogen electrolyzers should ramp up or down, minimizing materials degradation.</p>
+                        </a>
+                    
+                        <a href="https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/MIT_Concerto-Bio-01-press.jpg');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">Concerto Biosciences is tapping into the power of microbial communities</h3>
+                            <p class="article-summary">The alumni-founded startup’s phone-sized chip has analyzed 75 million distinct combinations of microbes to help develop treatments and other products.</p>
+                        </a>
+                    
+                        <a href="https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://news.mit.edu/sites/default/files/images/202612/MIT-csail-LARS2.jpg');"></div>
+                            <div class="article-category">MIT News - Artificial intelligence &bull; ⏱️ 8 min read</div>
+                            <h3 class="article-title">To adapt an AI model to a small device, keep its training notes concise</h3>
+                            <p class="article-summary">AI models tend to write out all their calculations during training, but a new method helps them summarize those calculations, saving memory on hardwar...</p>
+                        </a>
+                    
+                    </div>
+                </section>
+                
+                <section class="category-section">
+                    <h2 class="category-header">Tutorials & Data Science</h2>
+                    <div class="articles-grid">
+                
+                        <a href="https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">I Spent 2026 Evaluating 39 Engines for OCR</h3>
+                            <p class="article-summary">Comparing them on text extraction, markdown, tables, kv, schema, geometry, price, and latency
+The post I Spent 2026 Evaluating 39 Engines for OCR appe...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/5-fun-projects-to-build-over-the-holiday-break-claude-code-local-models" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/5-Fun-Projects-to-Build-Over-the-Holiday-Break-Claude-Code-Local-Models.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 7 min read</div>
+                            <h3 class="article-title">5 Fun Projects to Build Over the Holiday Break (Claude Code + Local Models)</h3>
+                            <p class="article-summary">What can you build with Claude Code over the holidays? How about your own AI podcast generator, investment research team, or murder mystery game? Here...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/i-trained-my-mujoco-robot-once-five-seeds-showed-mixed-floors-won-by-30/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">I Trained My MuJoCo Robot Once. Five Seeds Showed Mixed Floors Won by 30%.</h3>
+                            <p class="article-summary">A seed bug, a MuJoCo friction rule, and 4,500 test tries on a laptop show why one RL run can bury a method that actually works.
+The post I Trained My ...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/the-team-behind-n8n-just-released-an-open-source-ai-agent-with-its-own-computer" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/awan_team_behind_n8n_released_opensource_ai_agent_computer_1.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">The Team Behind n8n Just Released an Open-Source AI Agent With Its Own Computer</h3>
+                            <p class="article-summary">Discover Nod, an open-source personal AI assistant from the team behind n8n, and learn how to set it up with GLM-5.4, connect your applications, and a...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/how-to-share-claude-dashboards-with-row-level-security-on-google-cloud/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">How to Share Claude Dashboards With Row-Level Security on Google Cloud</h3>
+                            <p class="article-summary">A starter kit with three Claude skills, a permission table, and IAM conditions gives each viewer a private page containing only their own numbers.
+The...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/top-6-python-libraries-for-structured-llm-outputs" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/kdn-bala-python-structured-llm-output-libraries.webp');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 9 min read</div>
+                            <h3 class="article-title">Top 6 Python Libraries for Structured LLM Outputs</h3>
+                            <p class="article-summary">Compare six Python libraries that return typed objects from LLM responses using retries, constrained decoding, validators, and more.</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/7-steps-to-ai-ready-production-tables-from-data-catalog-to-evals/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">7 Steps to AI-Ready Production Tables, From Data Catalog to Evals</h3>
+                            <p class="article-summary">Only 8.4% of survey respondents call their data production-ready—definitely not ready for AI. Here is how data teams add the context and guardrails re...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/abacus-ai-for-business-automation" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/kdn-ai-for-business-automation-how-to-build-and-run-a-company-with-ai-agents-tools-and-real-examples-01.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 25 min read</div>
+                            <h3 class="article-title">AI for Business Automation: How to Build and Run a Company With AI Agents, Tools, and Real Examples</h3>
+                            <p class="article-summary">Find out how artificial intelligence (AI) is changing the way business processes are handled and how entrepreneurs can use AI-based agents and automat...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/guardio-vs-bitdefender-browser-protection-or-full-suite" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/flyd-F7aZ8G7gGBQ-unsplash.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">Guardio vs Bitdefender: Browser Protection or Full Suite</h3>
+                            <p class="article-summary">Guardio vs Bitdefender: Guardio&#x27;s browser-focused scam and phishing protection next to Bitdefender Total Security&#x27;s broader device defences.</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/speeding-up-i-o-bound-python-from-sequential-loops-to-production-ready-asyncio" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/kd-photo-2-concurrency-io-bound-1200x600-1.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 8 min read</div>
+                            <h3 class="article-title">Speeding Up I/O-Bound Python: From Sequential Loops to Production-Ready Asyncio</h3>
+                            <p class="article-summary">Build a batch URL checker in Python four ways: a sequential loop, threading, asyncio, and a production-level version with semaphores, timeouts, and qu...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/5-spark-43-features-you-can-use-now-from-asof-join-to-zip-reads/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">5 Spark 4.3 Features You Can Use Now, From ASOF JOIN to ZIP Reads</h3>
+                            <p class="article-summary">Each feature comes with runnable PySpark code on Windows, plus a timing test where single-task execution took a median 51.5 ms against 92.9 ms.
+The po...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/7-free-courses-to-learn-ai-engineering-over-the-holiday-break" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/awan_7_free_courses_learn_ai_engineering_holiday_break_1.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 9 min read</div>
+                            <h3 class="article-title">7 Free Courses to Learn AI Engineering Over the Holiday Break</h3>
+                            <p class="article-summary">Explore free AI engineering courses to learn AI agents, agentic RAG, context engineering, harness engineering, agent evaluation, LLM fine-tuning, and ...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/how-to-pause-a-langgraph-agent-for-human-approval-and-resume-it-after-a-shutdown/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">How to Pause a LangGraph Agent for Human Approval and Resume It After a Shutdown</h3>
+                            <p class="article-summary">With interrupt(), SqliteSaver, and a FastAPI review page, the gate catches a gpt-4.1-mini draft that promised an unapproved $49 shipping refund.
+The p...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/ai-and-quantum-computing-are-threatening-modern-encryption-are-we-ready" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/awan_ai_quantum_computing_threatening_modern_encryption_ready_4.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">AI and Quantum Computing Are Threatening Modern Encryption: Are We Ready?</h3>
+                            <p class="article-summary">Recent advances in AI and quantum computing are challenging modern encryption, from online banking to Bitcoin. Here&#x27;s why the threat is real and why w...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/turn-the-sdlc-into-a-loop-for-agents-that-build-and-become-software/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">Turn the SDLC Into a Loop for Agents That Build and Become Software</h3>
+                            <p class="article-summary">Engineers set policy, operational agents triage and propose fixes, and only deterministic checks, lineage, and real outcomes count as verification.
+Th...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/the-state-of-agentic-ai-in-2027-where-were-headed-and-whats-overhyped" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/kdn-chugani-state-agentic-ai-2027-headed-overhyped-feature.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">The State of Agentic AI in 2027: Where We’re Headed and What’s Overhyped</h3>
+                            <p class="article-summary">Gartner predicts 40% of agentic AI projects will be canceled by 2027. Here&#x27;s what&#x27;s working, what isn&#x27;t, and what data scientists need to know.</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/ols-vs-bottom-up-forecast-reconciliation-weights-decide-who-wins/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">OLS vs. Bottom-Up Forecast Reconciliation: Weights Decide Who Wins</h3>
+                            <p class="article-summary">In a 10,000-run simulation, plain OLS wins when all models are equally good, while backtest-based weights beat bottom-up on all eight series.
+The post...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/inverse-problem-identifiability-explained-through-constraint-sets/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">Inverse Problem Identifiability, Explained Through Constraint Sets</h3>
+                            <p class="article-summary">A Hessian determinant test for local identifiability, plus a two-parameter toy model where the intersection angle sets loss conditioning.
+The post Inv...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/10x-more-data-cut-a-simulated-ai-hallucination-floor-by-just-34-to-54/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">10x More Data Cut a Simulated AI Hallucination Floor by Just 34% to 54%</h3>
+                            <p class="article-summary">On a simulated birthday-recall test, standard 0/1 grading scored both near 90%, while a -1 penalty for wrong answers ranked the abstaining model first...</p>
+                        </a>
+                    
+                        <a href="https://www.kdnuggets.com/youre-probably-not-using-chatgpt-to-its-full-potential-10-plugins-worth-installing" target="_blank" class="article">
+                            <div class="article-image" style="background-image: url('https://www.kdnuggets.com/wp-content/uploads/awan_youre_probably_chatgpt_full_potential_10_plugins_worth_installing_11.png');"></div>
+                            <div class="article-category">KDnuggets &bull; ⏱️ 10 min read</div>
+                            <h3 class="article-title">You’re Probably Not Using ChatGPT to Its Full Potential: 10 Plugins Worth Installing</h3>
+                            <p class="article-summary">Discover 10 ChatGPT plugins for creating visuals and diagrams, accessing the latest documentation, researching, personalizing writing, scraping websit...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/protecting-your-ai-crown-jewels-3-defense-principles/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">Protecting Your AI Crown Jewels: 3 Defense Principles</h3>
+                            <p class="article-summary">How attackers copy models via distillation or tamper with data, weights, and knowledge bases, and why visibility, limited trust, and governance help.
+...</p>
+                        </a>
+                    
+                        <a href="https://towardsdatascience.com/hybrid-text-to-sql-evaluation-high-accuracy-for-lower-cost-than-an-llm-judge/" target="_blank" class="article">
+                            <div class="article-image" style="background: linear-gradient(135deg, #e2e8f0, #cbd5e1);"></div>
+                            <div class="article-category">Towards Data Science &bull; ⏱️ 1 min read</div>
+                            <h3 class="article-title">Hybrid Text-to-SQL Evaluation: High Accuracy at a Lower Cost than an LLM Judge</h3>
+                            <p class="article-summary">Table alignment, claim linking, and a decision model checklist improve judge reliability on multi-step text-to-SQL agent traces.
+The post Hybrid Text-...</p>
+                        </a>
+                    
+                    </div>
+                </section>
+                
+        </main>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Προηγούμενα Τεύχη / Archive</h3>
+                <ul class="archive-list">
+    <li><a href="archive/issue-2026-12-18.html">2026-12-18</a></li><li><a href="archive/issue-2026-12-12.html">2026-12-12</a></li><li><a href="archive/issue-2026-12-04.html">2026-12-04</a></li><li><a href="archive/issue-2026-11-27.html">2026-11-27</a></li><li><a href="archive/issue-2026-11-20.html">2026-11-20</a></li><li><a href="archive/issue-2026-11-13.html">2026-11-13</a></li><li><a href="archive/issue-2026-11-06.html">2026-11-06</a></li><li><a href="archive/issue-2026-10-30.html">2026-10-30</a></li><li><a href="archive/issue-2026-10-23.html">2026-10-23</a></li><li><a href="archive/issue-2026-10-16.html">2026-10-16</a></li><li><a href="archive/issue-2026-10-09.html">2026-10-09</a></li><li><a href="archive/issue-2026-10-02.html">2026-10-02</a></li><li><a href="archive/issue-2026-09-25.html">2026-09-25</a></li><li><a href="archive/issue-2026-09-18.html">2026-09-18</a></li><li><a href="archive/issue-2026-09-11.html">2026-09-11</a></li><li><a href="archive/issue-2026-09-04.html">2026-09-04</a></li><li><a href="archive/issue-2026-08-28.html">2026-08-28</a></li><li><a href="archive/issue-2026-08-21.html">2026-08-21</a></li><li><a href="archive/issue-2026-08-14.html">2026-08-14</a></li><li><a href="archive/issue-2026-08-07.html">2026-08-07</a></li><li><a href="archive/issue-2026-07-31.html">2026-07-31</a></li><li><a href="archive/issue-2026-07-24.html">2026-07-24</a></li><li><a href="archive/issue-2026-07-17.html">2026-07-17</a></li><li><a href="archive/issue-2026-07-10.html">2026-07-10</a></li><li><a href="archive/issue-2026-07-03.html">2026-07-03</a></li><li><a href="archive/issue-2026-06-26.html">2026-06-26</a></li><li><a href="archive/issue-2026-06-24.html">2026-06-24</a></li>
+                </ul>
+            </section>
+            
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Σχετικά με την Εφημερίδα</h3>
+                <p style="margin-bottom: 1rem;"><strong>The AI & Data Newspaper</strong> είναι μια πλήρως αυτοματοποιημένη προσπάθεια συγκέντρωσης των κορυφαίων ειδήσεων. Curated by Code &mdash; Powered by GitHub Actions.</p>
+                <p><strong>About the Newspaper:</strong> A fully automated initiative to aggregate top news. Curated by Code.</p>
+            </section>
+        </div>
+        
+        <section class="subscribe-section">
+            <h2 class="subscribe-title">Subscribe to our Newsletter</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.8;">Get the latest AI & Data Science news delivered directly to your inbox every week.</p>
+            <form action="#" method="POST" class="subscribe-form">
+                <input type="email" placeholder="Your email address" class="subscribe-input" required>
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
+            <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">* Insert your Mailchimp or Substack form action URL here to activate.</p>
+        </section>
+        
+        <footer>
+            <p>Αυτοματοποιημένο ψηφιακό περιοδικό &mdash; Δημιουργημένο με Python & GitHub Actions.</p>
+        </footer>
+    </div>
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            toggleBtn.textContent = '☀️';
+        }
+        
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+                toggleBtn.textContent = '☀️';
+            } else {
+                localStorage.setItem('theme', 'light');
+                toggleBtn.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
